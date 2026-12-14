@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+infra/.terraform/
+infra/.terraform.lock.hcl
+infra/terraform.tfstate
+infra/terraform.tfstate.backup
+infra/.build/
+models/*.gguf
