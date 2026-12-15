@@ -6,7 +6,7 @@
 
 It re-applies the Terraform with SUMMARIZER=ollama, OLLAMA_HOST pointing from the Lambda
 container to the host, and a longer function timeout, clears the seen-state, invokes the
-function once, prints every summary and the time taken, and writes data/ollama-run.json.
+function once, prints every summary and the time taken, and writes data/ollama-run.json (or --out).
 At the end it applies the default (template) settings again.
 Run tools/see_it_run.py first so LocalStack and the sample feed are in place.
 """
@@ -43,6 +43,7 @@ def main() -> int:
     ap.add_argument("--ollama-host", default="http://172.17.0.1:11434",
                     help="address of Ollama as seen from the Lambda container (Docker bridge gateway)")
     ap.add_argument("--model", default="qwen2.5:3b")
+    ap.add_argument("--out", default="data/ollama-run.json", help="where to save the summaries, relative to the repo")
     args = ap.parse_args()
 
     apply("-var", "summarizer=ollama", "-var", f"ollama_host={args.ollama_host}",
@@ -72,7 +73,7 @@ def main() -> int:
     print(json.dumps(result))
     print(f"one invocation, {len(alerts)} summaries from {args.model}: {took:.1f} s "
           f"({took / max(len(alerts), 1):.1f} s per summary)")
-    (ROOT / "data" / "ollama-run.json").write_text(json.dumps(
+    (ROOT / args.out).write_text(json.dumps(
         {"model": args.model, "seconds": round(took, 1), "result": result, "alerts": alerts},
         indent=1, ensure_ascii=False), encoding="utf-8")
     apply()

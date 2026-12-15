@@ -1,0 +1,14 @@
+{
+ "run_at_utc": "2026-12-15T14:47:23+00:00",
+ "feed": "live USGS FDSN, last 24 h",
+ "function_error": null,
+ "result": {
+  "total": 1,
+  "in_chile": 0,
+  "new_alerts": 0,
+  "alert_ids": []
+ },
+ "invoke_ms": 2018,
+ "apply_s": 11.8,
+ "alerts": []
+}

@@ -7,3 +7,4 @@ infra/terraform.tfstate
 infra/terraform.tfstate.backup
 infra/.build/
 models/*.gguf
+.venv/
