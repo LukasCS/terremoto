@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terremoto · sismos en Chile</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Terremoto</h1>
+  <p id="meta">Cargando quakes.json…</p>
+</header>
+<main>
+  <section id="map-wrap" aria-label="Mapa de sismos">
+    <svg id="map" role="img" aria-label="Mapa de Chile con sismos"></svg>
+    <div id="legend">
+      <span><i class="dot shallow"></i> menos de 70 km</span>
+      <span><i class="dot mid"></i> 70 a 150 km</span>
+      <span><i class="dot deep"></i> más de 150 km</span>
+      <span><i class="ring"></i> alerta emitida (en Chile)</span>
+    </div>
+  </section>
+  <aside>
+    <div id="filters">
+      <label><input type="checkbox" id="only-chile" checked> Solo Chile</label>
+      <label>Magnitud mínima <select id="min-mag"><option>4.5</option><option>4.8</option><option>5.0</option></select></label>
+    </div>
+    <ol id="list"></ol>
+  </aside>
+</main>
+<footer id="foot"></footer>
+<script>window.TERREMOTO_NOTE = 'Grabación de una ejecución real de la función en LocalStack (no en AWS real). Datos: muestra grabada del USGS, 15 nov a 15 dic 2026. Mapa: Natural Earth (dominio público).';</script>
+<script src="app.js"></script>
+</body>
+</html>
