@@ -129,3 +129,13 @@ Python 3.13.15, Terraform 1.17.3, LocalStack 4.0.3.
   2.0.2 package, reduced to Chile, Argentina, Bolivia and Peru in `site/outline.json`.
 - Alert levels (informativo, aviso, alerta at magnitude below 5, 5 and up, 6 and up) are this
   app's own rule, not an official scale.
+
+## Screenshots
+
+![Map served by localstack s3](shots/01-map-served-by-localstack-s3.png)
+
+![Pages copy chile only](shots/02-pages-copy-chile-only.png)
+
+![All quakes in the region](shots/03-all-quakes-in-the-region.png)
+
+![Magnitude 5 and up](shots/04-magnitude-5-and-up.png)
